@@ -91,7 +91,7 @@ identities and outcomes while omitting framework stdout/stderr and connection de
 
 [First project workflow](../.github/workflows/first-project.yml) runs these checks on each PR
 and main push. It now uses public 0.1.4 and the
-[checked-in Gradle Wrapper](../gradle/wrapper/gradle-wrapper.properties), currently 9.7.1.
+[checked-in Gradle Wrapper](../gradle/wrapper/gradle-wrapper.properties), currently 9.9.4.
 [Run history](https://github.com/ym0506/routecontract/actions/workflows/first-project.yml)
 records the tested commit and individual job results; PR checks are the merge evidence.
 

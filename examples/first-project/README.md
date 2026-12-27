@@ -27,7 +27,7 @@ actual runtime and unchanged public JAR; see [0.1.4 installation evidence](../..
 The example has its own build settings. Neither command builds RouteContract from the repository
 sources. If you copy this directory to another repository, use that repository's Gradle wrapper
 or the Gradle version used by the [maintained wrapper](../../gradle/wrapper/gradle-wrapper.properties),
-currently 9.7.1. Maven needs no parent project. Gradle 8.14.4 belongs to the
+currently 9.9.4. Maven needs no parent project. Gradle 8.14.4 belongs to the
 [initial 0.1.3 qualification](../../docs/java21-runtime-acceptance.md).
 
 The test preserves the exact expected business row and checks against a reviewed synthetic
