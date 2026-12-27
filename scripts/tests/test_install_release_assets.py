@@ -53,20 +53,29 @@ EXPECTED_MYSQL_LICENSE_REVIEW = {
         "re-review immediately if the MySQL OCI digest, selected platform, embedded "
         "LICENSE/INFO_SRC evidence, or test-container use boundary changes; otherwise "
         "resolve, renew with new evidence, or remove the MySQL OCI package-level license "
-        "review before the 2026-12-05 expiry"
+        "review before the 2027-04-09 expiry"
     ),
     "componentName": "mysql",
     "componentVersion": "8.4.11",
-    "expires": "2026-12-05",
+    "expires": "2027-04-09",
     "owner": "RouteContract maintainers",
     "purl": (
         "pkg:oci/mysql@sha256%3A"
         f"{MYSQL_CONTAINER_DIGEST}?repository_url=registry-1.docker.io&tag=8.4.11"
     ),
     "rationaleCode": "MYSQL_OCI_PACKAGE_LICENSE_CONCLUSION_INCOMPLETE",
-    "reviewedAt": "2026-08-24",
+    "reviewedAt": "2026-12-27",
     "scope": "test-container",
     "status": "manual-review-required",
+}
+# The record inside the immutable v0.1.2, v0.1.3 and v0.1.4 Releases.
+SUPERSEDED_MYSQL_LICENSE_REVIEW = {
+    **EXPECTED_MYSQL_LICENSE_REVIEW,
+    "action": EXPECTED_MYSQL_LICENSE_REVIEW["action"].replace(
+        "2027-04-09", "2026-12-05"
+    ),
+    "expires": "2026-12-05",
+    "reviewedAt": "2026-08-24",
 }
 SOURCE_REQUIRED_RELATIVE_PATHS = {
     "README.md",
@@ -427,14 +436,19 @@ class ReleaseFixture:
 
 class InstallReleaseAssetsTest(unittest.TestCase):
     def run_installer(
-        self, assets: Path, repository: Path, *, home: Path
+        self,
+        assets: Path,
+        repository: Path,
+        *,
+        home: Path,
+        installer: Path = INSTALLER,
     ) -> subprocess.CompletedProcess[str]:
         environment = os.environ.copy()
         environment["HOME"] = str(home)
         return subprocess.run(
             [
                 sys.executable,
-                str(INSTALLER),
+                str(installer),
                 "--release-assets-dir",
                 str(assets),
                 "--repository",
@@ -634,6 +648,73 @@ class InstallReleaseAssetsTest(unittest.TestCase):
                         "licenseReviews"
                     ][0].__setitem__(field, value),
                     "exactly identify the pinned MySQL OCI image",
+                )
+
+    def install_with_superseded_review(
+        self, root: Path, *, installer: Path = INSTALLER
+    ) -> subprocess.CompletedProcess[str]:
+        assets = root / "release"
+        fixture = ReleaseFixture(assets)
+        fixture.create()
+        evidence_path = assets / "supply-chain-evidence.json"
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        evidence["sbom"]["licenseReviews"] = [SUPERSEDED_MYSQL_LICENSE_REVIEW]
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        fixture.write_checksums()
+        return self.run_installer(
+            assets, root / "consumer-maven", home=root / "home", installer=installer
+        )
+
+    def test_accepts_superseded_review_while_its_renewal_is_valid(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            result = self.install_with_superseded_review(Path(raw))
+
+            self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_rejects_superseded_review_after_its_renewal_expires(self) -> None:
+        renewed_expiry = f'expires="{EXPECTED_MYSQL_LICENSE_REVIEW["expires"]}"'
+        source = INSTALLER.read_text(encoding="utf-8")
+        self.assertEqual(1, source.count(renewed_expiry))
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            lapsed_installer = root / "install-release-assets.py"
+            lapsed_installer.write_text(
+                source.replace(renewed_expiry, 'expires="2026-12-26"'),
+                encoding="utf-8",
+            )
+
+            result = self.install_with_superseded_review(
+                root, installer=lapsed_installer
+            )
+
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("expired license review", result.stderr)
+            self.assertFalse((root / "consumer-maven").exists())
+
+    def test_rejects_altered_superseded_mysql_license_review(self) -> None:
+        altered_values = (
+            ("expires", "2026-12-04", "expired license review"),
+            ("reviewedAt", "2026-08-25", "expired license review"),
+            ("expires", "9999-12-31", "exactly identify the pinned MySQL OCI image"),
+            (
+                "purl",
+                SUPERSEDED_MYSQL_LICENSE_REVIEW["purl"].replace(
+                    MYSQL_CONTAINER_DIGEST, "f" * 64
+                ),
+                "expired license review",
+            ),
+        )
+        for field, value, diagnostic in altered_values:
+            with self.subTest(field=field, value=value):
+                self.assert_evidence_mutation_rejected(
+                    lambda evidence, field=field, value=value: evidence["sbom"].update(
+                        licenseReviews=[
+                            {**SUPERSEDED_MYSQL_LICENSE_REVIEW, field: value}
+                        ]
+                    ),
+                    diagnostic,
                 )
 
     def test_rejects_expired_mysql_license_review(self) -> None:

@@ -76,11 +76,12 @@ records `manual-review-required` and a CycloneDX `documentation` external
 reference points to the MySQL 8.4 legal-notices index. The policy binds that
 unresolved review state to the exact MySQL name, version, OCI purl,
 digest/hash, status, documentation URL, owner, review/action window and
-test-only scope. The owner reviewed the bound evidence on 2026-08-24, and the
-record expires on 2026-12-05. Re-review immediately if the MySQL OCI digest,
+test-only scope. The bound evidence was reviewed on 2026-08-24 and checked
+again, unchanged, on 2026-12-27 (UTC), and the
+record expires on 2027-04-09. Re-review immediately if the MySQL OCI digest,
 selected platform, embedded LICENSE/INFO_SRC evidence, or test-container use
 boundary changes; otherwise resolve, renew with new evidence, or remove the
-MySQL OCI package-level license review before the 2026-12-05 expiry. The exact
+MySQL OCI package-level license review before the 2027-04-09 expiry. The exact
 platform manifests, embedded hashes, source revision and 167-package
 attestation boundary are recorded in `THIRD_PARTY.md`; they do not establish an
 image-wide license conclusion. The script then
@@ -238,7 +239,7 @@ MySQL OCI component is confined to the example/test graph and absent from the
 published module and its runtime closure. This is not a claim of completed
 legal review. Unless an earlier evidence-boundary change triggers immediate
 re-review, the owner must resolve, renew with new evidence or remove the record
-before its 2026-12-05 expiry; the stable release and submission must report the
+before its 2027-04-09 expiry; the stable release and submission must report the
 one unresolved review and must not describe that count as legal completion.
 
 The direct published-module BOM must mark every dependency as non-test, its

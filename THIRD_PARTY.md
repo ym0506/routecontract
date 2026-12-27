@@ -87,8 +87,7 @@ project’s stated license choice. The digest-pinned OCI image is not described
 as wholly GPL: the selected platform images are built from an Oracle Linux base
 and install MySQL Server 8.4.11, MySQL Shell 8.4.10 and other packages.
 
-The 2026-08-24 evidence review binds the OCI index digest above to Linux/amd64
-manifest
+The evidence review binds the OCI index digest above to Linux/amd64 manifest
 `sha256:1d6b6a8fcee8ff758ff151d017f5203cd06792a0e698f0a593c9dfcb14609cf0`
 and Linux/arm64/v8 manifest
 `sha256:c9be23757267a888182ff13a633118a84ce7ad360abaa0f12a9c357ddf628b61`.
@@ -99,6 +98,12 @@ and `INFO_SRC` SHA-256,
 The official attestations enumerate 167 packages with
 `licenseConcluded=NOASSERTION`; neither those attestations nor the embedded-file
 hashes establish an image-wide SPDX conclusion.
+
+This evidence was reviewed on 2026-08-24 and checked again on 2026-12-27 (UTC).
+The index and platform digests, the attestations and the two embedded files were
+read again from the registry and from both platform images, and every value above
+was unchanged. By then the `mysql:8.4.11` tag pointed to a different index digest.
+RouteContract uses the pinned digest, not the tag.
 
 The SBOM therefore omits `licenses` for this one OCI component, records an
 exact custom unresolved-review property, and links the [MySQL 8.4 legal-notices
@@ -111,13 +116,12 @@ RouteContract uses the image only as a Testcontainers test fixture; it is not
 bundled in RouteContract's JARs, source archive, Release assets or final
 submission ZIP.
 
-The RouteContract owner re-reviewed this exact evidence on 2026-08-24. The
-record remains exactly one package-level, `test-container`-scoped
+The record remains exactly one package-level, `test-container`-scoped
 `manual-review-required` review with no `licenses` field and expires on
-2026-12-05. Re-review immediately if the MySQL OCI digest, selected platform,
+2027-04-09. Re-review immediately if the MySQL OCI digest, selected platform,
 embedded LICENSE/INFO_SRC evidence, or test-container use boundary changes;
 otherwise resolve, renew with new evidence, or remove the MySQL OCI
-package-level license review before the 2026-12-05 expiry.
+package-level license review before the 2027-04-09 expiry.
 This review is not legal advice, legal-suitability approval or an image-wide
 license conclusion.
 
