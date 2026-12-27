@@ -22,6 +22,13 @@ RouteContract follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a
   package gate and their tests. The submitted state stays at tag `contest-tooling-archive`.
   Runtime code and published artifacts are unchanged.
 
+### Security
+
+- Update the published Jackson streaming core from 3.1.6 to 3.1.10. 3.1.7 fixed two denial-of-service
+  advisories ([GHSA-p6pp-m3f8-5c89](https://github.com/advisories/GHSA-p6pp-m3f8-5c89) and
+  [GHSA-7hhh-6rmp-j9qf](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf)). The published 0.1.4 still
+  declares 3.1.6.
+
 ### Changed
 
 - Renew the MySQL test image's license review to 2027-04-09. The pinned image, its embedded license

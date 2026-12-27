@@ -6,6 +6,30 @@ change is now included in [0.1.4](evidence/release-0.1.4-central.md). See the
 remote validation. The criteria, input versions and results below retain that qualification's
 scope; they do not establish external adoption.
 
+## Update to 3.1.10 for the 0.1.5 candidate
+
+The current source declares 3.1.10. The rest of this page still describes 3.1.6, the version in the
+published 0.1.4 POM.
+
+- **Reason.** Two high-severity advisories cover 3.1.6 and earlier 3.x versions and are fixed in
+  3.1.7: slow number validation ([GHSA-p6pp-m3f8-5c89](https://github.com/advisories/GHSA-p6pp-m3f8-5c89))
+  and an unbounded error token in the `DataInput` parser
+  ([GHSA-7hhh-6rmp-j9qf](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf)).
+  [3.1.10](https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.1.10) also improves hashing of
+  long property names. No RouteContract exploit was reproduced; `ManifestCodec` reads at most 1 MiB
+  from a byte array and does not use the `DataInput` parser.
+- **`verified - unit`, `verified - MySQL`, `verified - ShardingSphere-JDBC 5.5.3`.** On macOS with
+  Gradle 9.7.1 and Java 17, 50 core tests of the 5.5 artifact and 14 MySQL tests pass once. The same
+  64 tests pass once on Java 21.
+- **`verified - ShardingSphere-JDBC 5.4.1, 5.5.0, 5.5.1 and 5.5.2`.** 52 core tests of the
+  5.4.1-5.5.2 artifact pass, and its 6 MySQL tests pass once on each version, on Java 17.
+- **Packaging.** Both generated POMs contain only TransmittableThreadLocal 2.14.2 and streaming core
+  3.1.10. The standalone consumer passes, and all six CycloneDX documents validate.
+- **Checksums.** The five new files were downloaded from Maven Central separately and match the
+  recorded SHA-256 values. Existing entries did not change.
+- **Not verified.** The `runtime-5.5.2` public consumer fixture has its lock and checksums updated,
+  but it can only run after 0.1.5 is published.
+
 ## Reason for the change
 
 Jackson streaming core 3.1.6 replaced the previous 3.1.5 dependency.

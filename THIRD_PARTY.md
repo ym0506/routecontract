@@ -17,9 +17,10 @@ published library's declared runtime profile.
 
 ## Library built from this source
 
-The table describes the current source's generated publication. Public **0.1.4** includes
-Jackson streaming core 3.1.6; see the [published artifacts and installation verification](docs/evidence/release-0.1.4-central.md).
-The immutable public RouteContract 0.1.3 POM still declares Jackson streaming core 3.1.5.
+The table describes the current source's generated publication. The immutable public POMs keep
+the Jackson streaming core they were released with: 3.1.6 in **0.1.4** (see the
+[published artifacts and installation verification](docs/evidence/release-0.1.4-central.md)) and 3.1.5
+in 0.1.3.
 The earlier [Jackson 3 patch qualification](docs/jackson3-patch-compatibility.md) retains
 the revisions and tests used before 0.1.4 was published.
 
@@ -28,7 +29,7 @@ the revisions and tests used before 0.1.4 was published.
 | Jackson 2 compatibility BOM (`com.fasterxml.jackson`) | 2.18.10 | `compileOnly` (also `testImplementation`) | Apache-2.0 |
 | Apache ShardingSphere `shardingsphere-infra-executor` | 5.5.3 | `compileOnly` (also `testImplementation`) | Apache-2.0 |
 | Alibaba TransmittableThreadLocal | 2.14.2 | `implementation` | Apache-2.0 |
-| Jackson Core (`tools.jackson.core`) | 3.1.6 | `implementation` | Apache-2.0 |
+| Jackson Core (`tools.jackson.core`) | 3.1.10 | `implementation` | Apache-2.0 |
 
 In the verified Gradle compatibility/test graph, the `compileOnly` Jackson 2 BOM
 resolves core, databind, datatype-jdk8, and datatype-jsr310 to 2.18.10; it is not
@@ -37,7 +38,7 @@ runtime, the annotations artifact shared with Jackson 3 resolves to 2.21.
 Consumers using ShardingSphere 5.5.3
 must supply, or already have, an equivalent Jackson 2 alignment to reproduce
 the verified 2.18.10 graph; RouteContract's POM does not provide it. It does not
-replace the separate `tools.jackson` 3.1.6 dependency in the current source.
+replace the separate `tools.jackson` 3.1.10 dependency in the current source.
 
 ## Javadoc classifier shipped assets
 
