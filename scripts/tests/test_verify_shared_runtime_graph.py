@@ -74,7 +74,7 @@ class SharedRuntimeGraphTest(unittest.TestCase):
         self.root = Path(self.temporary_directory.name)
         self.addCleanup(self.temporary_directory.cleanup)
 
-    def write_role(self, role: str, artifact: str, api: str, jackson: str = "3.1.6",
+    def write_role(self, role: str, artifact: str, api: str, jackson: str = "3.1.10",
                    module_jackson: str | None = None, lock_jackson: str | None = None) -> list[str]:
         pom = self.root / f"{role}.pom"
         module = self.root / f"{role}.module"
@@ -98,13 +98,13 @@ class SharedRuntimeGraphTest(unittest.TestCase):
         self.assertEqual(0, self.run_check())
 
     def test_rejects_a_different_pom_dependency(self) -> None:
-        self.assertEqual(1, self.run_check(jackson="3.1.5", module_jackson="3.1.6", lock_jackson="3.1.6"))
+        self.assertEqual(1, self.run_check(jackson="3.1.6", module_jackson="3.1.10", lock_jackson="3.1.10"))
 
     def test_rejects_a_different_module_metadata_dependency(self) -> None:
-        self.assertEqual(1, self.run_check(module_jackson="3.1.5"))
+        self.assertEqual(1, self.run_check(module_jackson="3.1.6"))
 
     def test_rejects_a_different_locked_runtime_dependency(self) -> None:
-        self.assertEqual(1, self.run_check(lock_jackson="3.1.5"))
+        self.assertEqual(1, self.run_check(lock_jackson="3.1.6"))
 
     def test_rejects_a_symlinked_input(self) -> None:
         reference = self.write_role("reference", "routecontract-shardingsphere-5.5", "5.5.3")

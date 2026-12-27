@@ -20,8 +20,8 @@ Gradle runtime/direct dependencies, do not add them as runtime or direct
 dependency components to these machine SBOMs.
 
 The POM generated from the current source has two direct runtime dependencies:
-Alibaba TransmittableThreadLocal 2.14.2 and `tools.jackson.core:jackson-core` 3.1.6.
-Its locked runtime closure also contains the Jackson 3.1.6 BOM; all three are
+Alibaba TransmittableThreadLocal 2.14.2 and `tools.jackson.core:jackson-core` 3.1.10.
+Its locked runtime closure also contains the Jackson 3.1.10 BOM; all three are
 Apache-2.0. ShardingSphere, Connector/J, Jakarta Transaction API, JNA, JTS Core
 and the MySQL image belong to compile compatibility, test/example or container
 profiles rather than the POM's declared runtime dependencies. JTS I/O Common is

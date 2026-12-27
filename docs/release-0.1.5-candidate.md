@@ -23,6 +23,8 @@ failure-boundary MySQL tests run once on each of 5.4.1, 5.5.0, 5.5.1 and 5.5.2.
 
 Changes to the 5.5 artifact since public 0.1.4:
 
+- its Jackson streaming core dependency moves from 3.1.6 to 3.1.10, which fixes two published
+  denial-of-service advisories;
 - its version error now names the 5.4.1-5.5.2 artifact;
 - shared capture code calls a per-artifact `RuntimePreflight` that delegates to the unchanged
   `ShardingSphere553Preflight`;
@@ -37,7 +39,7 @@ production-performance claim. Library bytecode remains Java 17.
 ## Supply-chain boundary for the second artifact
 
 Both artifacts publish the same runtime graph: `com.alibaba:transmittable-thread-local:2.14.2`
-and `tools.jackson.core:jackson-core:3.1.6`. The tag workflow requires the two POMs, Gradle Module
+and `tools.jackson.core:jackson-core:3.1.10`. The tag workflow requires the two POMs, Gradle Module
 Metadata files and locked `runtimeClasspath` sets to be identical
 (`scripts/verify-shared-runtime-graph.py`). The sanitized supply-chain evidence, SBOM policy and
 OSV scan are produced for the 5.5 artifact and cover the second artifact only through that
