@@ -491,18 +491,18 @@ class SupplyChainPolicyTest(unittest.TestCase):
                         "platform, embedded LICENSE/INFO_SRC evidence, or test-container "
                         "use boundary changes; otherwise resolve, renew with new "
                         "evidence, or remove the MySQL OCI package-level license review "
-                        "before the 2026-12-05 expiry"
+                        "before the 2027-04-09 expiry"
                     ),
                     "componentName": "mysql",
                     "componentVersion": "8.4.11",
                     "documentationUrl": (
                         "https://dev.mysql.com/doc/refman/8.4/en/preface.html"
                     ),
-                    "expires": "2026-12-05",
+                    "expires": "2027-04-09",
                     "owner": "RouteContract maintainers",
                     "purl": container_purl,
                     "rationaleCode": "MYSQL_OCI_PACKAGE_LICENSE_CONCLUSION_INCOMPLETE",
-                    "reviewedAt": "2026-08-24",
+                    "reviewedAt": "2026-12-27",
                     "scope": "test-container",
                     "sha256": (
                         "b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37"

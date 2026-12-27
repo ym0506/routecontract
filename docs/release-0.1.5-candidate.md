@@ -50,7 +50,7 @@ identity. The second artifact's compile-only ShardingSphere 5.5.2 API JARs are n
 2. Run the current Java/MySQL, Python/packaging and official SBOM checks, including the four
    5.4.1-5.5.2 runtime tasks. Use the release JDK Temurin 17.0.20.1+1 for release artifacts.
 3. Refresh the pinned OSV database and run the existing policy without new exceptions. The MySQL
-   license review in `security/supply-chain-policy.json` expires on 2026-12-05; a tag-time run
+   license review in `security/supply-chain-policy.json` expires on 2027-04-09; a tag-time run
    after that date fails until the review is renewed.
 4. Bind an annotated `v0.1.5` tag, the final public `main` commit and a new release-evidence run.
    Retain the twelve 5.5 GitHub assets, the 5.5 Central candidate and the separate
