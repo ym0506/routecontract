@@ -91,13 +91,15 @@ Keep your existing ShardingSphere and data source configuration. Every ShardingS
 
 ### ShardingSphere 5.4.1 to 5.5.2
 
-ShardingSphere 5.5.3 moved a class that `SQLExecutionHook` uses, so one JAR cannot support both 5.5.3 and earlier releases. `routecontract-shardingsphere-5.4.1-5.5.2` is the same library built for 5.4.1, 5.5.0, 5.5.1 and 5.5.2. On `main`, each artifact checks the version of `shardingsphere-infra-executor` and `shardingsphere-infra-spi` before the first capture, and the error names the other artifact if you picked the wrong one. The error in 0.1.4 only says that it supports 5.5.3.
+ShardingSphere 5.5.3 moved a class that `SQLExecutionHook` uses, so one JAR cannot support both 5.5.3 and earlier releases. `routecontract-shardingsphere-5.4.1-5.5.2` is the same library built for 5.4.1, 5.5.0, 5.5.1 and 5.5.2. It is on `main` but not on Maven Central yet.
 
-It is on `main` but not on Maven Central yet. To try it, clone this repository and publish it to your local Maven repository. Then add `mavenLocal()` and a test dependency on `io.github.ym0506.routecontract:routecontract-shardingsphere-5.4.1-5.5.2` at the project version on `main`.
+To try it, clone this repository and publish the artifact to your local Maven repository. Then add `mavenLocal()` and a test dependency on `io.github.ym0506.routecontract:routecontract-shardingsphere-5.4.1-5.5.2` at the project version on `main`.
 
 ```bash
 ./gradlew :routecontract-shardingsphere-5.4.1-5.5.2:publishToMavenLocal
 ```
+
+On `main`, each of the two artifacts checks the version of `shardingsphere-infra-executor` and `shardingsphere-infra-spi` before the first capture. If you picked the wrong artifact, the error names the other one. The error in 0.1.4 only says that it supports 5.5.3.
 
 Two of these ShardingSphere releases have a dependency problem of their own:
 
