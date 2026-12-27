@@ -43,26 +43,39 @@ EXPECTED_PACKAGE_PREFIX = "io/github/ym0506/routecontract/"
 MYSQL_CONTAINER_DIGEST = (
     "b3b90af2a6552ae30c266fdb7d5dd55f3afb72404bb78d37fe8a23eb857fd3fb"
 )
-EXPECTED_MYSQL_LICENSE_REVIEW = {
-    "action": (
-        "re-review immediately if the MySQL OCI digest, selected platform, embedded "
-        "LICENSE/INFO_SRC evidence, or test-container use boundary changes; otherwise "
-        "resolve, renew with new evidence, or remove the MySQL OCI package-level "
-        "license review before the 2026-12-05 expiry"
-    ),
-    "componentName": "mysql",
-    "componentVersion": "8.4.11",
-    "expires": "2026-12-05",
-    "owner": "RouteContract maintainers",
-    "purl": (
-        "pkg:oci/mysql@sha256%3A"
-        f"{MYSQL_CONTAINER_DIGEST}?repository_url=registry-1.docker.io&tag=8.4.11"
-    ),
-    "rationaleCode": "MYSQL_OCI_PACKAGE_LICENSE_CONCLUSION_INCOMPLETE",
-    "reviewedAt": "2026-08-24",
-    "scope": "test-container",
-    "status": "manual-review-required",
-}
+
+
+def _mysql_license_review(*, reviewed_at: str, expires: str) -> dict[str, str]:
+    return {
+        "action": (
+            "re-review immediately if the MySQL OCI digest, selected platform, embedded "
+            "LICENSE/INFO_SRC evidence, or test-container use boundary changes; otherwise "
+            "resolve, renew with new evidence, or remove the MySQL OCI package-level "
+            f"license review before the {expires} expiry"
+        ),
+        "componentName": "mysql",
+        "componentVersion": "8.4.11",
+        "expires": expires,
+        "owner": "RouteContract maintainers",
+        "purl": (
+            "pkg:oci/mysql@sha256%3A"
+            f"{MYSQL_CONTAINER_DIGEST}?repository_url=registry-1.docker.io&tag=8.4.11"
+        ),
+        "rationaleCode": "MYSQL_OCI_PACKAGE_LICENSE_CONCLUSION_INCOMPLETE",
+        "reviewedAt": reviewed_at,
+        "scope": "test-container",
+        "status": "manual-review-required",
+    }
+
+
+EXPECTED_MYSQL_LICENSE_REVIEW = _mysql_license_review(
+    reviewed_at="2026-12-27", expires="2027-04-09"
+)
+# Releases are immutable, so v0.1.2, v0.1.3 and v0.1.4 keep the earlier review of the same
+# image digest. It is accepted only while the renewed review above is unexpired.
+SUPERSEDED_MYSQL_LICENSE_REVIEW = _mysql_license_review(
+    reviewed_at="2026-08-24", expires="2026-12-05"
+)
 ROUTECONTRACT_PACKAGE_PATTERN = re.compile(
     r"io/github/(?:[^/]+/)*routecontract/"
 )
@@ -983,6 +996,8 @@ def validate_supply_chain_evidence(files: dict[str, Path]) -> None:
     review = _exact_json_keys(
         reviews[0], review_keys, "supply-chain evidence license review 0"
     )
+    if review == SUPERSEDED_MYSQL_LICENSE_REVIEW:
+        review = EXPECTED_MYSQL_LICENSE_REVIEW
     try:
         review_expiry = datetime.strptime(review["expires"], "%Y-%m-%d").date()
     except (TypeError, ValueError) as error:

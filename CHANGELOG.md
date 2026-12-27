@@ -16,12 +16,18 @@ RouteContract follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) a
 
 ### Removed
 
+- CI no longer installs v0.1.2 through `scripts/install-local.py`. The installer pinned to that tag
+  stopped on 2026-12-06 UTC, when its embedded MySQL image review expired. CI now checks that it stops.
 - Remove the 2026 OSS Developer Contest packaging tools (`submission/`): the report builder,
   package gate and their tests. The submitted state stays at tag `contest-tooling-archive`.
   Runtime code and published artifacts are unchanged.
 
 ### Changed
 
+- Renew the MySQL test image's license review to 2027-04-09. The pinned image, its embedded license
+  files and its attestations are unchanged since the previous review.
+- `scripts/install-release-assets.py` accepts the expired review record inside the v0.1.2 to v0.1.4
+  Releases only while the renewed review of the same image digest is valid.
 - Move the first-project verification scripts from `submission/tools/` to `scripts/`, and move
   `RELEASING.md`, `ORIGIN_AND_PRIOR_WORK.md` and `GOVERNANCE.md` to `docs/`.
 - Run `scripts/tests` with the workflow's Python instead of the contest-only locked environment.
