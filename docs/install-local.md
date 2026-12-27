@@ -3,6 +3,12 @@
 This historical v0.1.2 path uses a small local Maven repository. For current installation,
 use the [v0.1.4 Maven Central test dependency](../README.md#install-014), backed by the
 [public verification record](evidence/release-0.1.4-central.md).
+
+**This path closed on 2026-12-06 UTC.** The installer pinned to the `v0.1.2` tag
+stops when its embedded MySQL image review expires, so the command below now
+reports an expired license review and installs nothing. The rest of this page
+applies to a repository that was installed before that date.
+
 The same repository works with Gradle Groovy, Gradle Kotlin DSL and Maven. This
 installs the released **v0.1.2** library. The newer **v0.1.3** GitHub release adds
 Markdown/JSON reports; use its [separate report example](ci-review-report.md#try-the-released-report-without-docker)
@@ -106,5 +112,6 @@ independent user adoption claim.
 The [consumer fixture](../examples/local-install-smoke/README.md) runs the exact
 printed configuration in Gradle Groovy, Kotlin DSL and Maven with separate empty
 caches. It checks published-JAR identity, POM runtime dependencies and manifest
-acceptance/rejection (three tests per build format). CI runs this fixture alongside
-the separate real-MySQL integration tests.
+acceptance/rejection (three tests per build format). CI ran this fixture until the
+path closed. It now checks that the installer stops with the expired-review error
+and leaves the requested directory empty.

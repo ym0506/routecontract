@@ -113,16 +113,24 @@ jobs:
           ./gradlew --no-daemon --no-build-cache clean check assemble
           validateOfficialCycloneDxSbom
 
-      - name: Verify printed Gradle and Maven installation configuration
+      - name: Verify the v0.1.2 local installer stops after its review expired
         shell: bash
         timeout-minutes: 12
         run: |
           set -euo pipefail
           local_repository="${RUNNER_TEMP}/routecontract-local-v012"
-          consumer_work="${RUNNER_TEMP}/routecontract-local-install-consumers"
-          python -I scripts/install-local.py --repository "${local_repository}"
-          python -I scripts/verify-local-install-consumers.py \
-            --repository "${local_repository}" --work-dir "${consumer_work}"
+          installer_log="${RUNNER_TEMP}/routecontract-local-v012.log"
+          if python -I scripts/install-local.py --repository "${local_repository}" \
+            > "${installer_log}" 2>&1; then
+            cat "${installer_log}"
+            echo '::error::the expired v0.1.2 installer completed an installation'
+            exit 1
+          fi
+          cat "${installer_log}"
+          grep -Fq 'supply-chain evidence contains an expired license review' \
+            "${installer_log}"
+          test -d "${local_repository}"
+          test -z "$(find "${local_repository}" -mindepth 1 -print -quit)"
 
       - name: Smoke-test local Maven Central staging and signing
         shell: bash
@@ -592,18 +600,6 @@ jobs:
             examples/standalone-consumer/build/test-results/test/*.xml
             build/ci-evidence/environment.txt
             build/ci-evidence/maven-pilot-summary.txt
-          if-no-files-found: warn
-          retention-days: 90
-
-      - name: Upload installed consumer evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: routecontract-installed-consumer-evidence-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/routecontract-local-install-consumers/summary.json
-            ${{ runner.temp }}/routecontract-local-install-consumers/*/build/test-results/test/*.xml
-            ${{ runner.temp }}/routecontract-local-install-consumers/*/target/surefire-reports/*.xml
           if-no-files-found: warn
           retention-days: 90
 

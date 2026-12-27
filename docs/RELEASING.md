@@ -651,13 +651,19 @@ version.
   contains an Oracle Linux base, MySQL Shell and other packages, so its SBOM
   uses an unresolved-review property plus documentation external reference,
   not an image-wide GPL-only conclusion or a fabricated license name. The
-  owner re-reviewed the evidence on 2026-08-24; the record remains exactly one
+  evidence was reviewed on 2026-08-24 and checked again, unchanged, on
+  2026-12-27 (UTC); the record remains exactly one
   `test-container`-scoped `manual-review-required` package-level review with no
-  image-wide license conclusion and expires on 2026-12-05. Re-review
+  image-wide license conclusion and expires on 2027-04-09. Re-review
   immediately if the MySQL OCI digest, selected platform, embedded
   LICENSE/INFO_SRC evidence, or test-container use boundary changes; otherwise
   resolve, renew with new evidence, or remove the MySQL OCI package-level
-  license review before the 2026-12-05 expiry.
+  license review before the 2027-04-09 expiry.
+- The `v0.1.2`, `v0.1.3` and `v0.1.4` Releases are immutable and keep the earlier
+  record, which expired on 2026-12-05. On `main`,
+  `scripts/install-release-assets.py` accepts that exact record for the same
+  digest only while the renewed review is unexpired. The installer pinned to
+  the `v0.1.2` tag is unchanged and stops after 2026-12-05.
 - The test/example graph keeps ShardingSphere-JDBC 5.5.3, strictly constrains
   Calcite Core and linq4j to 1.42.0, excludes and forbids JTS I/O Common, and
   retains JTS Core 1.19.0. Recheck all four conditions from the final lock and
