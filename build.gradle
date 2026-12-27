@@ -3,7 +3,7 @@ import org.cyclonedx.model.LicenseChoice
 
 plugins {
     id 'base'
-    id 'org.cyclonedx.bom' version '3.4.0'
+    id 'org.cyclonedx.bom' version '3.6.1'
 }
 
 group = 'io.github.ym0506.routecontract'
@@ -87,7 +87,7 @@ subprojects {
 }
 
 tasks.named('cyclonedxBom') {
-    // In plugin 3.4.0 this is the BOM document license at metadata.licenses.
+    // In plugin 3.6.1 this is the BOM document license at metadata.licenses.
     // `prepareVerifiedSbom` separately adds the same license to first-party
     // metadata.component and components entries.
     licenseChoice = apacheLicenseChoice()
