@@ -674,6 +674,9 @@ class AssistedMavenPilotWrapperTest(unittest.TestCase):
                     self.module,
                     "_materialize_verified_execution_bundle",
                     return_value=fake,
+                ), mock.patch.object(
+                    # A stalled runner must not kill the child while it writes the file.
+                    self.module, "PROCESS_SIGNAL_GRACE_SECONDS", 30.0
                 ), self.module._latched_process_signals(state):
                     self.module._run_verifier(invocation, environment, state)
             finally:
