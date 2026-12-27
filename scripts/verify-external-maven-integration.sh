@@ -7,7 +7,7 @@ routecontract_root="$(cd -- "${script_directory}/.." && pwd)"
 installer="${script_directory}/install-release-assets.py"
 checksum_preparer="${script_directory}/prepare_maven_v0_1_2_checksums.py"
 
-expected_installer_sha256="134b265709ac071dedd395da269426d83f1972f602c3b3f7d2201eecc525e204"
+expected_installer_sha256="927469738297e6bcc2137c29f57020da342feeead81237b28055b0af9a7f20d5"
 expected_checksum_preparer_sha256="ee1928e578819fb597fffe7f1c72c055ff74ec6b36d37fe35f29c7fbd382b7b7"
 expected_index_sha256="7849adf417f0170b08d01902b023e8b328d8796f7c2aeacc471eb7acf8e2b217"
 expected_jar_sha256="d25cd2699629890db7195e871461b25861991fe20abd776d702c690a292b72fc"

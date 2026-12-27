@@ -112,16 +112,16 @@ MYSQL_LICENSE_REVIEW_EXCEPTION = {
         "re-review immediately if the MySQL OCI digest, selected platform, embedded "
         "LICENSE/INFO_SRC evidence, or test-container use boundary changes; otherwise "
         "resolve, renew with new evidence, or remove the MySQL OCI package-level "
-        "license review before the 2026-12-05 expiry"
+        "license review before the 2027-04-09 expiry"
     ),
     "componentName": MYSQL_CONTAINER_NAME,
     "componentVersion": MYSQL_CONTAINER_VERSION,
     "documentationUrl": MYSQL_CONTAINER_DOCUMENTATION_URL,
-    "expires": "2026-12-05",
+    "expires": "2027-04-09",
     "owner": "RouteContract maintainers",
     "purl": MYSQL_CONTAINER_PURL,
     "rationaleCode": "MYSQL_OCI_PACKAGE_LICENSE_CONCLUSION_INCOMPLETE",
-    "reviewedAt": "2026-08-24",
+    "reviewedAt": "2026-12-27",
     "scope": "test-container",
     "sha256": MYSQL_CONTAINER_DIGEST,
     "status": LICENSE_REVIEW_STATUS,
