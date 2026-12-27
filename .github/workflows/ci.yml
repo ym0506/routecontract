@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up JDK 17
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17.0.20+101'
@@ -48,7 +48,7 @@ jobs:
           test "$(sha256sum "${JAVA_HOME}/jmods/jdk.javadoc.jmod" | awk '{print $1}')" = '4fd0541eb01b08f79a280484ec11569d87cebdf2b90a5e5b4bff695732d049ea'
 
       - name: Validate and configure Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           dependency-graph: disabled
           validate-wrappers: true
@@ -85,7 +85,8 @@ jobs:
           test ! -e "${maven_home}"
           test ! -L "${maven_home}"
           curl --disable --proto '=https' --tlsv1.2 --fail --location \
-            --silent --show-error --retry 3 --connect-timeout 15 --max-time 300 \
+            --silent --show-error --retry 8 --retry-delay 20 \
+            --connect-timeout 15 --max-time 300 \
             --remove-on-error \
             --max-filesize 20971520 \
             --output "${maven_archive}" \
@@ -615,7 +616,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up exact JDK 21
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21.0.12+8.0.LTS'
@@ -651,7 +652,8 @@ jobs:
           test ! -e "${maven_home}"
           test ! -L "${maven_home}"
           curl --disable --proto '=https' --tlsv1.2 --fail --location \
-            --silent --show-error --retry 3 --connect-timeout 15 --max-time 300 \
+            --silent --show-error --retry 8 --retry-delay 20 \
+            --connect-timeout 15 --max-time 300 \
             --remove-on-error \
             --max-filesize 20971520 \
             --output "${maven_archive}" \
@@ -726,7 +728,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up JDK 17
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17.0.20+101'
@@ -757,7 +759,7 @@ jobs:
           check-latest: false
 
       - name: Validate Gradle wrapper
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           dependency-graph: disabled
           validate-wrappers: true
@@ -872,7 +874,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up exact pilot JDK 17
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17.0.20+101'
@@ -889,7 +891,7 @@ jobs:
             >> "${GITHUB_ENV}"
 
       - name: Set up exact Gradle and target JDK 21
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21.0.12+8.0.LTS'
@@ -915,7 +917,7 @@ jobs:
           check-latest: false
 
       - name: Validate both Gradle wrappers
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           dependency-graph: disabled
           validate-wrappers: true
@@ -1025,6 +1027,6 @@ jobs:
           persist-credentials: false
 
       - name: Review dependency changes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
