@@ -87,7 +87,7 @@ subprojects {
 }
 
 tasks.named('cyclonedxBom') {
-    // In plugin 3.4.0 this is the BOM document license at metadata.licenses.
+    // In plugin 3.6.1 this is the BOM document license at metadata.licenses.
     // `prepareVerifiedSbom` separately adds the same license to first-party
     // metadata.component and components entries.
     licenseChoice = apacheLicenseChoice()
