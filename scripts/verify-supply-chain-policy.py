@@ -189,7 +189,7 @@ EXPECTED_TOOL_COMPONENT = {
     "type": "application",
     "author": "CycloneDX",
     "name": "cyclonedx-gradle-plugin",
-    "version": "3.4.0",
+    "version": "3.6.1",
 }
 GRADLE_METADATA_POM_COMMENTS = (
     " This module was also published with a richer model, Gradle metadata,  ",
@@ -1431,7 +1431,7 @@ def _validate_xml_pair(
             xml_leaf(child, f"{label} XML metadata tool field")
             for child in tool
         ]
-        != ["CycloneDX", "cyclonedx-gradle-plugin", "3.4.0"]
+        != ["CycloneDX", "cyclonedx-gradle-plugin", "3.6.1"]
     ):
         raise PolicyError(f"{label} XML metadata tool is not the pinned producer")
     document_license_parents = metadata[0].findall(qname("licenses"))

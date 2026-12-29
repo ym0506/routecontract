@@ -189,7 +189,7 @@ class FinalizeSbomTest(unittest.TestCase):
                             "type": "application",
                             "author": "CycloneDX",
                             "name": "cyclonedx-gradle-plugin",
-                            "version": "3.4.0",
+                            "version": "3.6.1",
                         }
                     ]
                 },
@@ -227,7 +227,7 @@ class FinalizeSbomTest(unittest.TestCase):
         tool = ET.SubElement(tool_components, qname("component"), {"type": "application"})
         ET.SubElement(tool, qname("author")).text = "CycloneDX"
         ET.SubElement(tool, qname("name")).text = "cyclonedx-gradle-plugin"
-        ET.SubElement(tool, qname("version")).text = "3.4.0"
+        ET.SubElement(tool, qname("version")).text = "3.6.1"
         append_xml_component(metadata, self.root_component)
         document_licenses = ET.SubElement(metadata, qname("licenses"))
         document_license = ET.SubElement(document_licenses, qname("license"))

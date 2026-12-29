@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finalize and verify RouteContract CycloneDX JSON/XML release metadata.
 
-CycloneDX Gradle plugin 3.4.0's ``licenseChoice`` task property writes the BOM
+CycloneDX Gradle plugin 3.6.1's ``licenseChoice`` task property writes the BOM
 document license at ``metadata.licenses``. It does not populate the distinct
 ``licenses`` field on ``metadata.component``. This script keeps the plugin
 output as its source of dependency truth, copies it to a verified output, and
@@ -119,7 +119,7 @@ EXPECTED_TOOL_COMPONENT = {
     "type": "application",
     "author": "CycloneDX",
     "name": "cyclonedx-gradle-plugin",
-    "version": "3.4.0",
+    "version": "3.6.1",
 }
 # This is the exact Maven PURL byte profile emitted by the pinned CycloneDX
 # Gradle producer, not a general-purpose PURL parser. In particular, it accepts
@@ -978,7 +978,7 @@ def _validate_xml_document_profile(root: ET.Element) -> None:
             _validate_xml_leaf(child, "XML metadata tool field")
             for child in tool
         ]
-        != ["CycloneDX", "cyclonedx-gradle-plugin", "3.4.0"]
+        != ["CycloneDX", "cyclonedx-gradle-plugin", "3.6.1"]
     ):
         raise SbomError("XML metadata tool differs from the pinned producer")
     _validate_xml_wrapper(components, "XML components", {_qname("component")})

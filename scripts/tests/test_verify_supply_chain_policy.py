@@ -139,7 +139,7 @@ def write_xml_pair(path: Path, document: dict[str, object]) -> None:
     )
     ET.SubElement(tool, qname("author")).text = "CycloneDX"
     ET.SubElement(tool, qname("name")).text = "cyclonedx-gradle-plugin"
-    ET.SubElement(tool, qname("version")).text = "3.4.0"
+    ET.SubElement(tool, qname("version")).text = "3.6.1"
     append_component(metadata, document["metadata"]["component"])
     if document["metadata"].get("licenses"):
         document_licenses = ET.SubElement(metadata, qname("licenses"))
@@ -286,7 +286,7 @@ class SupplyChainPolicyTest(unittest.TestCase):
                             "type": "application",
                             "author": "CycloneDX",
                             "name": "cyclonedx-gradle-plugin",
-                            "version": "3.4.0",
+                            "version": "3.6.1",
                         }
                     ]
                 },
@@ -349,7 +349,7 @@ class SupplyChainPolicyTest(unittest.TestCase):
                             "type": "application",
                             "author": "CycloneDX",
                             "name": "cyclonedx-gradle-plugin",
-                            "version": "3.4.0",
+                            "version": "3.6.1",
                         }
                     ]
                 },
@@ -404,7 +404,7 @@ class SupplyChainPolicyTest(unittest.TestCase):
                             "type": "application",
                             "author": "CycloneDX",
                             "name": "cyclonedx-gradle-plugin",
-                            "version": "3.4.0",
+                            "version": "3.6.1",
                         }
                     ]
                 },

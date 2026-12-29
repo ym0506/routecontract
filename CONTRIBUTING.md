@@ -25,7 +25,7 @@ out of public reports.
 - Git, Python 3.10+ available as `python3`, Bash, and POSIX tools including `tar`
 - `curl` and network access for public release checks and uncached dependencies
 
-Use the checked-in wrapper: the root build and Kotlin pilot use Gradle 9.7.1. The separately
+Use the checked-in wrapper: the root build and Kotlin pilot use Gradle 9.9.4. The separately
 pinned `gradle95-build-shape` and `gradle-direct-release` fixtures retain Gradle 9.5.1 to test
 their stated compatibility boundary. Earlier evidence records retain the version actually run.
 

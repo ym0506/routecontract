@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Java 17
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17.0.20+101'
@@ -46,7 +46,8 @@ jobs:
         run: |
           set -euo pipefail
           archive="${RUNNER_TEMP}/apache-maven-3.9.14-bin.tar.gz"
-          curl --disable --fail --location --silent --show-error --retry 3 \
+          curl --disable --fail --location --silent --show-error \
+            --retry 8 --retry-delay 20 \
             --connect-timeout 15 --max-time 300 --output "$archive" \
             https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.14/apache-maven-3.9.14-bin.tar.gz
           printf '%s  %s\n' \

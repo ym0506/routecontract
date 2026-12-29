@@ -56,7 +56,7 @@ copies under `build/reports/verified-sbom/`. Build output is intentionally
 ignored by Git; CI uploads the verified aggregate JSON and XML for each
 successful run.
 
-CycloneDX Gradle plugin 3.4.0 maps its `licenseChoice` setting to the BOM
+CycloneDX Gradle plugin 3.6.1 maps its `licenseChoice` setting to the BOM
 document's `metadata.licenses`. The CycloneDX specification distinguishes that
 from each component's own `licenses`. RouteContract therefore runs
 `scripts/finalize-sbom.py` after dependency resolution to add Apache-2.0 only

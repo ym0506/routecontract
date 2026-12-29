@@ -298,8 +298,8 @@ class GradleKotlinPilotContractTest(unittest.TestCase):
             "jarSha256=%s pomSha256=%s candidateSha256=%s",
             "provenanceSha256=%s",
             "candidateSha256=%s",
-            "wrapperDistributionSha256=acd53f1edaf02f1a8ff99879f8a34b302661a057d9b063ae9e35b552f804d20a",
-            "wrapperJarSha256=7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d",
+            "wrapperDistributionSha256=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+            "wrapperJarSha256=621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
             "runtimeOriginEvidence=HASHED_EPHEMERAL_OBSERVATIONS",
             "rev-parse --show-toplevel",
             '[[ "$git_toplevel" == "$repository_root" ]]',
@@ -520,16 +520,16 @@ class GradleKotlinPilotContractTest(unittest.TestCase):
             self.assertEqual(2, validated_receipt["schemaVersion"])
             current_receipt = copy.deepcopy(receipt)
             current_receipt["toolchain"] = {
-                "gradleVersion": "9.7.1",
+                "gradleVersion": "9.9.4",
                 "javaMajor": 17,
                 "wrapperDistributionUrl": (
-                    "https://services.gradle.org/distributions/gradle-9.7.1-bin.zip"
+                    "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip"
                 ),
                 "wrapperDistributionSha256": (
-                    "acd53f1edaf02f1a8ff99879f8a34b302661a057d9b063ae9e35b552f804d20a"
+                    "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
                 ),
                 "wrapperJarSha256": (
-                    "7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d"
+                    "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8"
                 ),
             }
             module.validate_receipt(current_receipt)
@@ -543,7 +543,7 @@ class GradleKotlinPilotContractTest(unittest.TestCase):
                     with self.subTest(version=target["toolchain"]["gradleVersion"], field=field):
                         with self.assertRaises(module.ProvenanceError):
                             module.validate_receipt(mixed)
-            for wrong_version in ("9.7", "9.8.0", ["9.7.1"], None):
+            for wrong_version in ("9.9", "9.8.0", ["9.9.4"], None):
                 unknown = copy.deepcopy(current_receipt)
                 unknown["toolchain"]["gradleVersion"] = wrong_version
                 with self.subTest(wrong_version=wrong_version):
